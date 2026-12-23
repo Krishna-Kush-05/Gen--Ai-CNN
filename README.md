@@ -1,113 +1,44 @@
-# Traffic Density Classification Using Transfer Learning
+# Traffic Density Classification with Transfer Learning
 
-## Google Colab Lab Assignment – Pretrained Model
+A Google Colab group experiment comparing three ImageNet-pretrained CNNs for five-class road-image traffic density classification: EfficientNetB0, MobileNetV2 and ResNet50.
 
-This project implements and compares three pretrained CNN models for **traffic-density image classification**:
+[Open notebook in Colab](https://colab.research.google.com/github/Krishna-Kush-05/Gen--Ai-CNN/blob/main/gen_ai_pr_1.ipynb) · [Notebook](gen_ai_pr_1.ipynb)
 
-- EfficientNetB0
-- MobileNetV2
-- ResNet50
+## Recorded results
 
-The implementation is based on the research paper:
+The saved notebook evaluated all three fine-tuned models on the same balanced, held-out 320-image test set (64 images per class).
 
-> **Comparison of CNN Models Using EfficientNetB0, MobileNetV2, and ResNet50 for Traffic Density with Transfer Learning**  
-> Dhika Restu Fauzi and Gezant Ashabil Haqdu D. (2025)
+| Model | Test accuracy | Macro F1 (rounded) | Test loss | Parameters |
+|---|---:|---:|---:|---:|
+| EfficientNetB0 | 84.69% | 0.85 | 0.3518 | 4,055,976 |
+| MobileNetV2 | 86.56% | 0.86 | 0.3326 | 2,264,389 |
+| ResNet50 | **88.13%** | **0.88** | 0.3593 | 23,597,957 |
 
-The project uses the **Traffic Density Singapore** dataset and follows the main methodology described in the paper, including preprocessing, augmentation/oversampling, transfer learning, fine-tuning, evaluation, feature-map visualization, and comparison with the paper's reported results.
+ResNet50 had the highest recorded accuracy, while MobileNetV2 achieved comparable accuracy with about one tenth as many parameters. These are saved notebook results from a single experiment, not a new run. They are not a latency, mobile deployment or real-world traffic-system benchmark. The source paper's reported validation scores and these test scores are not a like-for-like improvement comparison.
 
----
+## Dataset and method
 
-## 1. Group Members
+[Traffic Density Singapore dataset](https://www.kaggle.com/datasets/rahat52/traffic-density-singapore), containing Empty, Low, Medium, High and Traffic Jam classes.
 
-| No. | Name | ID |
-|---|---|---|
-| 1 | Krishna Kushwah | 202401110039 |
-| 2 | Vishal Shende | 202401110034 |
-| 3 | Manmath Kornule | 202401110045 |
+| Split | Original images | After balancing |
+|---|---:|---:|
+| Training | 3,378 | 5,930 |
+| Validation | 340 | 340 |
+| Test | 320 | 320 |
 
----
+Only the training split is augmented/oversampled (rotation, flips, shifts and zoom). The validation and test splits retain the supplied distribution. All models consume 224×224 RGB images, use architecture-appropriate preprocessing and a five-class classification head. Each is trained first with a frozen pretrained backbone, then fine-tuned with a smaller learning rate. The notebook saves training histories, confusion matrices, classification reports and intermediate feature-map visualizations.
 
-## 2. Objective
+## Reproduce
 
-The objectives of this practical are:
+1. Open the notebook in Colab and select a GPU runtime (T4 was used in the recorded experiment).
+2. Obtain access to the Kaggle dataset and upload your own Kaggle API token when prompted. Keep tokens private; never commit token files or notebook output containing a secret. Clear sensitive outputs before sharing a notebook.
+3. Run the cells in order to download the dataset, prepare the separate splits, train and evaluate the three models.
+4. Compare the printed test metrics and review the charts. Training time and numbers can change across environments or seeds.
 
-1. Study a research paper that uses pretrained CNN models.
-2. Understand the dataset and methodology used in the paper.
-3. Implement the three pretrained models used in the paper.
-4. Apply image preprocessing and data augmentation.
-5. Fine-tune the pretrained models for traffic-density classification.
-6. Evaluate the models using accuracy, precision, recall, F1-score and confusion matrices.
-7. Visualize training/validation accuracy and loss.
-8. Compare our implementation results with the results reported in the research paper.
-9. Identify which pretrained model performs best for the traffic-density classification task.
+**Stack:** Python, TensorFlow/Keras, scikit-learn, NumPy, pandas, Matplotlib, Seaborn, Google Colab.
 
----
+## Reference and credits
 
-## 3. Research Problem
+Based on Fauzi, D. R. & Haqdu D., G. A. (2025), *Comparison of CNN Models Using EfficientNetB0, MobileNetV2, and ResNet50 for Traffic Density with Transfer Learning*, Journal of Intelligent Systems Technology and Informatics, 1(1), 22–30. [Reference paper](https://www.researchgate.net/publication/395443135_Comparison_of_CNN_Models_Using_EfficientNetB0_MobileNetV2_and_ResNet50_for_Traffic_Density_with_Transfer_Learning).
 
-Traffic congestion is an important problem in urban areas. Different traffic conditions can be identified from road images based on the number and arrangement of vehicles.
-
-This project classifies a road image into one of five traffic-density classes:
-
-1. **Empty**
-2. **Low**
-3. **Medium**
-4. **High**
-5. **Traffic Jam**
-
-The purpose is to investigate how different pretrained CNN architectures perform on this image-classification problem.
-
----
-
-## 4. Research Paper
-
-### Paper Title
-
-**Comparison of CNN Models Using EfficientNetB0, MobileNetV2, and ResNet50 for Traffic Density with Transfer Learning**
-
-### Authors
-
-Dhika Restu Fauzi and Gezant Ashabil Haqdu D.
-
-### Year
-
-2025
-
-### Main Models Used
-
-The paper compares:
-
-- EfficientNetB0
-- MobileNetV2
-- ResNet50
-
-All three models use pretrained ImageNet weights followed by a custom classification head and fine-tuning.
-
-### Main Reported Finding
-
-The paper reports that **ResNet50 achieved the highest validation accuracy among the three models**, at approximately **85%**, followed by EfficientNetB0 at approximately 81% and MobileNetV2 at approximately 79%.
-
----
-
-## 5. Dataset
-
-### Dataset Name
-
-**Traffic Density Singapore**
-
-### Kaggle Dataset
-
-https://www.kaggle.com/datasets/rahat52/traffic-density-singapore
-
-The notebook downloads the dataset using `kagglehub`.
-
-### Classes
-
-The project uses five classes:
-
-```text
-Empty
-Low
-Medium
-High
-Traffic Jam
+Group project: Krishna Kushwah, Vishal Shende and Manmath Kornule.
